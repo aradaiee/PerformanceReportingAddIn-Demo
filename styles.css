@@ -1621,3 +1621,39 @@ strong.context-path-item {
 .context-path-separator{color:#8b9aaa}
 .context-path-item{color:#29445b;font-weight:700;padding:7px 2px}
 .context-path-item.is-current{color:#29445b}
+
+
+/* Action table layout correction: keep workbook fields under their matching headers. */
+.actions-data-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+.actions-data-table th,
+.actions-data-table td {
+  overflow-wrap: anywhere;
+}
+.actions-data-table th:nth-child(1),
+.actions-data-table td:nth-child(1) { width: 7%; }
+.actions-data-table th:nth-child(2),
+.actions-data-table td:nth-child(2) { width: 27%; }
+.actions-data-table th:nth-child(3),
+.actions-data-table td:nth-child(3) { width: 9%; min-width: 0; max-width: none; }
+.actions-data-table th:nth-child(4),
+.actions-data-table td:nth-child(4) { width: 10%; }
+.actions-data-table th:nth-child(5),
+.actions-data-table td:nth-child(5) { width: 10%; }
+.actions-data-table th:nth-child(6),
+.actions-data-table td:nth-child(6),
+.actions-data-table th:nth-child(7),
+.actions-data-table td:nth-child(7) { width: 9%; white-space: nowrap; }
+.actions-data-table th:nth-child(8),
+.actions-data-table td:nth-child(8) { width: 8%; }
+.actions-data-table th:nth-child(9),
+.actions-data-table td:nth-child(9) { width: 6%; }
+.actions-data-table th:nth-child(10),
+.actions-data-table td:nth-child(10) { width: 7%; }
+.actions-data-table td:nth-child(2) { min-width: 0; max-width: none; line-height: 1.65; }
+.actions-data-table td:nth-child(3) { line-height: 1.5; }
+.actions-data-table .action-operation-cell { white-space: nowrap; overflow: visible; }
+.actions-data-table .action-view-button { max-width: 100%; padding-inline: 7px; }

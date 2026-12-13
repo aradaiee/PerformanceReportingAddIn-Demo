@@ -1694,3 +1694,110 @@ body {
     padding-right: max(8px, env(safe-area-inset-right));
   }
 }
+
+
+/* Action management: compact filters and readable portrait-phone table. */
+@media (max-width: 560px) and (orientation: portrait) {
+  .actions-filters {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .actions-filters input {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+
+  .actions-filters select {
+    flex: initial !important;
+    width: 100%;
+    min-width: 0 !important;
+    max-width: 100%;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px;
+    padding: 6px 10px;
+    box-sizing: border-box;
+    line-height: 1.4;
+  }
+
+  .actions-data-table {
+    width: 100%;
+    min-width: 0 !important;
+    table-layout: fixed;
+  }
+
+  /* Keep the first four information columns and the row action only. */
+  .actions-data-table th:nth-child(5),
+  .actions-data-table td:nth-child(5),
+  .actions-data-table th:nth-child(6),
+  .actions-data-table td:nth-child(6),
+  .actions-data-table th:nth-child(7),
+  .actions-data-table td:nth-child(7),
+  .actions-data-table th:nth-child(8),
+  .actions-data-table td:nth-child(8),
+  .actions-data-table th:nth-child(9),
+  .actions-data-table td:nth-child(9) {
+    display: none !important;
+  }
+
+  .actions-data-table th:nth-child(1),
+  .actions-data-table td:nth-child(1) { width: 14%; }
+  .actions-data-table th:nth-child(2),
+  .actions-data-table td:nth-child(2) { width: 34%; min-width: 0; max-width: none; }
+  .actions-data-table th:nth-child(3),
+  .actions-data-table td:nth-child(3) { width: 20%; min-width: 0; max-width: none; }
+  .actions-data-table th:nth-child(4),
+  .actions-data-table td:nth-child(4) { width: 20%; min-width: 0; max-width: none; }
+  .actions-data-table th:nth-child(10),
+  .actions-data-table td:nth-child(10) { width: 12%; min-width: 0; }
+
+  .actions-data-table th,
+  .actions-data-table td {
+    padding: 8px 4px;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    font-size: 11.5px;
+  }
+
+  .actions-data-table td:nth-child(1) {
+    direction: ltr;
+    white-space: normal;
+  }
+
+  .actions-data-table .action-operation-cell {
+    min-width: 0 !important;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .actions-data-table .action-view-button {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    min-height: 34px;
+    padding: 0;
+    margin: 0 auto;
+    overflow: hidden;
+    font-size: 0 !important;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .actions-data-table .action-view-button::before {
+    content: "✎";
+    display: block;
+    font-size: 18px;
+    line-height: 1;
+  }
+}

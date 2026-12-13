@@ -1657,3 +1657,40 @@ strong.context-path-item {
 .actions-data-table td:nth-child(3) { line-height: 1.5; }
 .actions-data-table .action-operation-cell { white-space: nowrap; overflow: visible; }
 .actions-data-table .action-view-button { max-width: 100%; padding-inline: 7px; }
+
+
+/* Mobile viewport correction: prevent fixed status bar and page shell overflow. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.app-floating-statusbar {
+  left: 0;
+  right: 0;
+  width: auto;
+  max-width: 100vw;
+  box-sizing: border-box;
+}
+
+@media (max-width: 720px) {
+  .app-shell,
+  .app-header,
+  .app-layout,
+  .main-content,
+  .view-panel {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .app-floating-statusbar {
+    left: 0;
+    right: 0;
+    width: auto;
+    max-width: 100vw;
+    padding-left: max(8px, env(safe-area-inset-left));
+    padding-right: max(8px, env(safe-area-inset-right));
+  }
+}
